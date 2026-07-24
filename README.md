@@ -93,7 +93,7 @@ python scripts/condition_sms/network_localize.py     # Yeo-7 enrichment + paired
 python simulator/diagnostic_validation/run_validation.py       # CPU sweep -> .../results/all_cells.csv  (gitignored intermediate)
 python simulator/diagnostic_validation/render_power_curve.py   # -> figures/paper/fig4_sim_power_curve
 python simulator/diagnostic_validation/export_paper_figures.py # -> figures/unused/figS6_sim_null_fp_rate, figS7_sim_localization, figS8_sim_hrf_localization
-python scripts/make_figS5_localization.py                      # merges the two localisation panels -> figures/paper/figS5_sim_localization_merged
+python scripts/make_figS5_localization.py                      # merges the two localisation panels -> figures/paper/figS5_sim_localization
 ```
 
 ### Figure 1
