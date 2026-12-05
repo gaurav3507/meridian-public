@@ -233,9 +233,9 @@ def report(pairs, obs, loso, perm, n_perm):
                  f"{r['rho_diag']:+.4f} | {r['rho_off']:+.4f} |")
     L += [
         "",
-        f"**Diagonal rho across folds — min {dmin:+.4f}, median {dmed:+.4f}, "
+        f"**Diagonal rho across folds, min {dmin:+.4f}, median {dmed:+.4f}, "
         f"max {dmax:+.4f}.**",
-        f"**Off-diagonal rho across folds — min {omin:+.4f}, median "
+        f"**Off-diagonal rho across folds, min {omin:+.4f}, median "
         f"{omed:+.4f}, max {omax:+.4f}.**", "",
         f"## (2) Site-level permutation null (n_perm={n_perm}, TRs permuted "
         "across the 14 sites)", "",

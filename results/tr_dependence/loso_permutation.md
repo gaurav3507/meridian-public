@@ -21,8 +21,8 @@ Per-pair diagonal/off-diagonal rejection counts are the existing diagnostic outp
 | USM | 78 | +0.9558 | +0.2232 |
 | YALE | 78 | +0.9567 | +0.1908 |
 
-**Diagonal rho across folds: min +0.9394, median +0.9566, max +0.9618.**
-**Off-diagonal rho across folds: min +0.0424, median +0.1736, max +0.3029.**
+**Diagonal rho across folds, min +0.9394, median +0.9566, max +0.9618.**
+**Off-diagonal rho across folds, min +0.0424, median +0.1736, max +0.3029.**
 
 ## (2) Site-level permutation null (n_perm=10000, TRs permuted across the 14 sites)
 
