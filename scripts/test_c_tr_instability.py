@@ -1,4 +1,4 @@
-"""Test C — does repetition-time (TR) difference between ABIDE-I sites predict
+"""Test C: does repetition-time (TR) difference between ABIDE-I sites predict
 DIAGONAL VAR(1) instability, with the off-diagonal as a control?
 
 Design
@@ -164,8 +164,8 @@ def main() -> None:
     for ax in (axA, axB):
         ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
-    png = OUT / "fig5_tr_vs_instability.png"
-    pdf = OUT / "fig5_tr_vs_instability.pdf"
+    png = OUT / "fig3_tr_vs_instability.png"
+    pdf = OUT / "fig3_tr_vs_instability.pdf"
     fig.savefig(png, dpi=300)
     fig.savefig(pdf)
     print(f"\n[saved] {png}")

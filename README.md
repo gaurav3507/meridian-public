@@ -28,8 +28,10 @@ percent of raw p below 0.05), so every matched comparison is judged against
 those nulls. Full numbers are in the manuscript and in `results/`.
 
 **No data is stored here** (see `DATA.md`). Committed content is code, small
-result summaries, pre-registration records (`notes/`, `notes/PREREG_LOG.md`),
-and the publication figures (`figures/paper_v2/` is the submitted set).
+result summaries, pre-registration records (each `PREREG.md` sits beside its
+analysis under `results/`; `notes/PREREG_LOG.md` lists their original commit
+hashes and timestamps), and the publication figures (`figures/paper_v2/` is the
+submitted set).
 
 ## Setup
 
@@ -51,8 +53,22 @@ Those files are flagged **(gitignored intermediate)**.
 
 ### 1. ABIDE-I site pipeline → Figures 2, 3, S1 to S4
 
+Download the inputs first. `build_dataset.py` does not download anything: it
+needs the phenotype CSV and the per-subject CC200 `.1D` files already on disk.
+
 ```bash
-python scripts/build_dataset.py            # download + QC + ComBat-GAM  -> data/processed/abide_harmonized.npz
+mkdir -p data/raw
+curl -o data/raw/Phenotypic_V1_0b_preprocessed1.csv \
+  https://s3.amazonaws.com/fcp-indi/data/Projects/ABIDE_Initiative/Phenotypic_V1_0b_preprocessed1.csv
+python scripts/download_abide_preproc.py -d rois_cc200 -p cpac -s filt_global -o data/raw/abide_i_cc200
+```
+
+The CC200 atlas NIfTI used by `compute_panel_networks.py` is the Craddock 2012
+CC200 ROI atlas shipped with the ABIDE Preprocessed Connectomes Project, placed at
+`data/raw/cc200_roi_atlas.nii.gz`.
+
+```bash
+python scripts/build_dataset.py            # QC + crop + ComBat-GAM (needs the .1D files on disk) -> data/processed/abide_harmonized.npz
 python scripts/test_a.py                   # Test A (site effect sizes)   -> results/test_a_results.csv
 python scripts/test_b.py                   # VAR(1) bootstrap; Hotelling T^2 computed; not used in the main text (see Figure S2) -> results/test_b_results.csv, data/processed/test_b_bootstrap.npz
 python scripts/test_b_marginal.py          # per-coefficient Wald + BH-FDR -> results/test_b_marginal.csv  (gitignored intermediate)
@@ -82,9 +98,10 @@ python scripts/make_figS5_localization.py                      # merges the two 
 
 ### Figure 1
 
-The submitted Figure 1 is `figures/paper_v2/fig1final.drawio.png`, a schematic
-drawn in draw.io (its `.drawio` source is not in this repository). The earlier
-version is kept at `figures/paper/fig1_diagnostic_schematic.{png,pdf}`;
+The Figure 1 schematic source is `figures/paper_v2/fig1_diagnostic_schematic.drawio`
+(draw.io); the submitted PNG is `figures/paper_v2/fig1final.drawio.png`. The
+Figure 3 source is `figures/paper_v2/fig3_tr_vs_instability.drawio`. The earlier
+Figure 1 is kept at `figures/paper/fig1_diagnostic_schematic.{png,pdf}`;
 `make_paper_figures.py` contains a matplotlib fallback for it but does not
 overwrite the maintained version.
 
@@ -130,15 +147,18 @@ working-memory events and fMRIPrep confounds into `data/condition_sms/`
 (gitignored) on first run and skip files already present; the audit script also
 reads the CCS `.1D` files used for Table S4. `scripts/figures_v2/make_figures_v2.py`
 redraws the F-referenced Figure S2 and related panels from these results under
-its own file names; its Figure 4 step needs
-`simulator/diagnostic_validation/results/all_cells.csv` from step 3 (a copy of
-that table is committed at `results/simulation/all_cells.csv`).
+its own file names. Its Figure 4 step is skipped, with a message, when
+`simulator/diagnostic_validation/results/all_cells.csv` is missing. Regenerate
+that table with `python simulator/diagnostic_validation/run_validation.py`
+(step 3), or restore the committed copy with
+`mkdir -p simulator/diagnostic_validation/results && cp results/simulation/all_cells.csv simulator/diagnostic_validation/results/`.
 
 ## Repository layout
 
 ```
 scripts/
-  build_dataset.py            ABIDE-I: download, QC, ComBat-GAM harmonize
+  build_dataset.py            ABIDE-I: QC, crop, ComBat-GAM harmonize (needs the .1D files on disk)
+  download_abide_preproc.py   ABIDE-I: download the CC200 .1D series from the PCP S3 bucket
   test_a.py                   ABIDE-I Test A (marginal site effect sizes)
   test_b.py                   ABIDE-I Test B (VAR(1) bootstrap; Hotelling T^2 computed; not used in the main text (see Figure S2))
   test_b_marginal.py          ABIDE-I per-coefficient Wald + BH-FDR

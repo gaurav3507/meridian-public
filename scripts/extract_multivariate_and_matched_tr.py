@@ -1,10 +1,10 @@
 """Two small extractions from existing results (no new analysis, no re-fitting).
 
-JOB 1 — multivariate (Hotelling T^2) VAR-row rejection rate, for the Discussion.
+JOB 1: multivariate (Hotelling T^2) VAR-row rejection rate, for the Discussion.
         results/test_b_results.csv : one row per (region, site pair),
         50 regions x 91 pairs = 4,550 rows.
 
-JOB 2 — matched vs mismatched TR comparison, using measured per-site TRs.
+JOB 2: matched vs mismatched TR comparison, using measured per-site TRs.
         results/test_b_marginal.csv : 2,500 coeffs x 91 pairs. Split pairs into
         MATCHED (delta_TR == 0) vs MISMATCHED (delta_TR > 0); compare diagonal
         (test) and off-diagonal (control) rejection counts with Mann-Whitney U.

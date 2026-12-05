@@ -1,4 +1,4 @@
-"""Schaefer-200 site VAR-stability rerun — IDENTICAL method to test_b/test_b_marginal,
+"""Schaefer-200 site VAR-stability rerun: IDENTICAL method to test_b/test_b_marginal,
 only the parcellation changed (CC200 -> Schaefer-200).
 
 Pipeline:
@@ -151,7 +151,7 @@ def main():
     # Yeo-7 composition of the selected top-50
     atlas = fetch_atlas_schaefer_2018(n_rois=200, yeo_networks=7, resolution_mm=2)
     labels = atlas.labels
-    nets = [yeo7_of(labels[k]) for k in top_idx]
+    nets = [yeo7_of(labels[1:][k]) for k in top_idx]
     order = ["Vis","SomMot","DorsAttn","SalVentAttn","Limbic","Cont","Default"]
     comp = {n: nets.count(n) for n in order}
     for n in set(nets):

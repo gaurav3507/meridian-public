@@ -161,7 +161,8 @@ def collect_and_download(derivative, pipeline, strategy, out_dir, less_than, gre
     # And download the items
     total_num_files = len(s3_paths)
     for path_idx, s3_path in enumerate(s3_paths):
-        rel_path = s3_path.lstrip(s3_prefix)
+        assert s3_path.startswith(s3_prefix), s3_path
+        rel_path = s3_path[len(s3_prefix):].lstrip('/')
         download_file = os.path.join(out_dir, rel_path)
         download_dir = os.path.dirname(download_file)
         if not os.path.exists(download_dir):
@@ -244,7 +245,7 @@ if __name__ == '__main__':
 
     try:
         desired_age_max = args.less_than[0]
-        print('Using upper age threshold of {0:d}...'.format(desired_age_max))
+        print('Using upper age threshold of {0}...'.format(desired_age_max))
     except TypeError:
         desired_age_max = 200.0
         print('No upper age threshold specified')

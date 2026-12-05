@@ -12,8 +12,10 @@ locally (all gitignored).
 - Public S3, no credentials. URL template:
   `https://s3.amazonaws.com/fcp-indi/data/Projects/ABIDE_Initiative/Outputs/cpac/filt_global/rois_cc200/<FILE_ID>_rois_cc200.1D`
 - Phenotype: `.../ABIDE_Initiative/Phenotypic_V1_0b_preprocessed1.csv`
-- `scripts/build_dataset.py` downloads, QC-filters (mean FD < 0.2, perc FD < 30,
-  sites with N >= 30), and ComBat-GAM harmonizes to
+- `scripts/download_abide_preproc.py` downloads the `.1D` files (command in the
+  README). `scripts/build_dataset.py` does not download anything: it reads the
+  phenotype CSV and those `.1D` files from `data/raw/`, QC-filters (mean FD < 0.2,
+  perc FD < 30, sites with N >= 30), and ComBat-GAM harmonizes to
   `data/processed/abide_harmonized.npz`. Analyzed cohort: 742 subjects, 14 sites.
 - Docs: http://preprocessed-connectomes-project.org/abide/
 
@@ -84,6 +86,15 @@ locally (all gitignored).
   use (peak disk = a few volumes, never the full download). Set the working
   directory with the `MERIDIAN_SCRATCH` environment variable (default
   `~/meridian_schaefer`).
-- `scripts/site_schaefer/run_site_schaefer.py` then ComBat-GAM harmonizes to
-  `data/processed/abide_schaefer_harmonized.npz`, consumed by
-  `scripts/region_sensitivity.py`.
+- `scripts/site_schaefer/run_site_schaefer.py` then applies ComBat-GAM (as in
+  `build_dataset.py`) in memory and runs the Schaefer site analysis, writing only
+  `results/site_schaefer/`. It does not save the harmonized array.
+- `data/processed/abide_schaefer_harmonized.npz`, read by
+  `scripts/region_sensitivity.py` and the review analyses, is not written by any
+  script in this repository. It was built on the A100 by an uncommitted script
+  that took the `stream_parcellate.py` output for the 742 retained subjects and
+  applied the same ComBat-GAM step. Keys: `X` (742, 116, 200) float32,
+  `subject_ids`, `sub_ids`, `site_ids`, `age`, `sex`, `dx_group`,
+  `func_mean_fd`, `func_perc_fd`, `T` (116), `n_regions` (200). To rebuild it,
+  run `stream_parcellate.py`, apply the ComBat-GAM step of `run_site_schaefer.py`
+  (its step 2), and save `X` with those keys.

@@ -121,3 +121,73 @@ audit fixes: Part 1 analyses (P1-P8) and Part 2 figures v2
  15 files changed, 2476 insertions(+)
 ```
 
+
+## Audit fix commits
+
+These five commits corrected existing files in the private repository. They are mirrored into the existing public files as described under each entry (not copied wholesale, where noted).
+
+### 0a464f5
+
+```
+0a464f5c83a422850067328a8c645a0b3d7caff6
+2026-10-27 09:28:22 +0530
+fix: strip Background label in run_site_schaefer Yeo-7 composition (labels[1:])
+
+ scripts/site_schaefer/run_site_schaefer.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+Fixed: run_site_schaefer.py indexed the Schaefer label list with nilearn's leading Background entry still in place, shifting every region's Yeo-7 network by one; it now uses labels[1:][k]. Mirrored by applying this commit's diff only, so the public MERIDIAN_SCRATCH working-directory line is kept.
+
+### f210af4
+
+```
+f210af404dfb04c97f68d72102d2de7b094c26a0
+2026-10-27 09:28:51 +0530
+fix: rename test_c_tr_instability output to fig3_tr_vs_instability
+
+ scripts/test_c_tr_instability.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+
+Fixed: test_c_tr_instability.py saved the TR figure as fig5_tr_vs_instability; it now saves fig3_tr_vs_instability, the manuscript's Figure 3. Mirrored unchanged (the public file matched this commit's parent).
+
+### 7ac1b76
+
+```
+7ac1b76a56e85713c2c4fc67fb4d4dfa26b1caf7
+2026-10-27 09:29:15 +0530
+fix: exact s3 prefix removal and format upper-age (float) threshold in download_abide_preproc
+
+ scripts/download_abide_preproc.py | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+```
+
+Fixed: download_abide_preproc.py used str.lstrip(prefix), which strips a set of characters rather than a prefix, and printed the float upper-age threshold with an integer format. Mirrored with one added correction: the exact prefix removal left a leading slash, so os.path.join discarded the output directory; the public file adds .lstrip('/'), restoring data/raw/abide_i_cc200/Outputs/... as the destination.
+
+### 0a7cfb1
+
+```
+0a7cfb1c3ba29d5f86b6285649e61374eddb2b40
+2026-10-27 12:03:36 +0530
+fix: README download steps, CC200 atlas source, build_dataset note, and new-script reproduction
+
+ README.md | 35 +++++++++++++++++++++++++++++++++--
+ 1 file changed, 33 insertions(+), 2 deletions(-)
+```
+
+Fixed: README now gives the ABIDE-I download commands and the CC200 atlas source, states that build_dataset.py does not download, and lists the review analyses. Ported by content: the public README is a different document, so the private file was not copied.
+
+### 5f50ada
+
+```
+5f50adacf120c1d00ac9a6a5ea00c3911da561d9
+2026-10-27 12:04:22 +0530
+fix: document abide_schaefer_harmonized.npz provenance (built on A100 by uncommitted script)
+
+ DATA.md | 34 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+```
+
+Fixed: DATA.md documents where data/processed/abide_schaefer_harmonized.npz comes from. Ported by content; the public DATA.md previously said run_site_schaefer.py writes that file, which it does not, and that line is corrected.
+

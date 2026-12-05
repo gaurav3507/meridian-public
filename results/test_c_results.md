@@ -1,20 +1,20 @@
-# Test C — does TR difference predict diagonal VAR instability?
+# Test C: does TR difference predict diagonal VAR instability?
 
 **Question.** Across the 91 ABIDE-I site pairs, does the repetition-time
 difference `delta_TR = |TR_1 - TR_2|` predict how many VAR(1) coefficients differ
-significantly between the two sites — and does it do so **specifically** for the
+significantly between the two sites, and does it do so **specifically** for the
 diagonal (self-loop) coefficients, with the off-diagonal as a control?
 
 Backing data: `results/test_b_marginal.csv` (227,500 rows = 2,500 coeffs x 91
 pairs). FDR-rejection column identified programmatically: **`reject_fdr`** (bool).
 Reproduce with `python scripts/test_c_tr_instability.py`.
 
-## STEP 1 — per-site TR, measured from NIfTI headers
+## STEP 1: per-site TR, measured from NIfTI headers
 
 One `func_preproc` volume per site was streamed from the ABIDE S3 mirror
 (same path as `build_schaefer_dataset.py`), `pixdim[4]` read, then the volume
 deleted. Time unit is unmarked in the header (`xyzt_units = ('mm','unknown')`);
-disambiguated by magnitude — **every site landed in 1–4, i.e. already seconds;
+disambiguated by magnitude: **every site landed in 1 to 4, i.e. already seconds;
 no millisecond cases.** Cached to `results/measured_tr.csv`.
 
 | site | N | T | measured TR (s) | published TR (s) | agree |
@@ -43,7 +43,7 @@ ordering and has no effect on any result below.
 
 **CALTECH** (TR previously unknown): header says **2.0 s**; that is the value used.
 
-## STEP 2 — per-pair quantities & sanity check
+## STEP 2: per-pair quantities & sanity check
 
 For each of 91 pairs: `n_diag_reject` (of 50), `n_offdiag_reject` (of 2,450),
 `delta_TR`, `n_min = min(N_1, N_2)`. Written to `results/test_c_pairs.csv`.
@@ -51,7 +51,7 @@ For each of 91 pairs: `n_diag_reject` (of 50), `n_offdiag_reject` (of 2,450),
 **Sanity check PASSED:** sum of (diag + off-diag) rejections over all 91 pairs =
 **2,406**, exactly the total `reject_fdr==True` count in the file (2,406).
 
-## STEP 3 — the test and its control (Spearman, 91 pairs)
+## STEP 3: the test and its control (Spearman, 91 pairs)
 
 | relationship | rho | p |
 |---|---:|---:|
@@ -62,12 +62,12 @@ For each of 91 pairs: `n_diag_reject` (of 50), `n_offdiag_reject` (of 2,450),
 **specifically**. The diagonal association is near-perfect and overwhelmingly
 significant (rho = +0.96); the off-diagonal control is weak and **not**
 significant (rho = +0.17, p = 0.11). This is the predicted dissociation: TR is
-**not** merely a proxy for "these two sites differ in general" — if it were, the
+**not** merely a proxy for "these two sites differ in general"; if it were, the
 off-diagonal would track delta_TR just as strongly, and it does not. The result
 **supports** a specific measurement (sampling-interval) interpretation of the
 diagonal / self-loop concentration.
 
-## STEP 4 — is it just statistical power?
+## STEP 4: is it just statistical power?
 
 | relationship | rho | p |
 |---|---:|---:|
@@ -81,7 +81,7 @@ sample-size artifact.
 
 ## Bottom line (honesty check)
 
-- delta_TR **does** predict diagonal instability — strongly. The Results-section
+- delta_TR **does** predict diagonal instability, strongly. The Results-section
   claim that TR explains the diagonal concentration is **supported**, not
   contradicted. No softening required on the basis of this test.
 - delta_TR does **not** predict off-diagonal instability to a comparable degree

@@ -126,7 +126,7 @@ def main() -> None:
           f"[{site_delays.min():.1f}, {site_delays.max():.1f}] s")
 
     # quick check: is site linearly decodable from a simple summary of ts?
-    # (per-region lag-1 AC — a measurement-shape feature that survives z-scoring)
+    # (per-region lag-1 AC: a measurement-shape feature that survives z-scoring)
     def lag1(x):
         xc = x - x.mean(1, keepdims=True)
         num = (xc[:, :-1] * xc[:, 1:]).sum(1); den = (xc * xc).sum(1)
