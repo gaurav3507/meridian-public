@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Site shifts regional autocorrelation, condition shifts cross-region coupling: a vector-autoregressive diagnostic for grouping variables in fMRI"
+title: "Mostly self-loops: how acquisition site and task reshape directed fMRI networks"
 authors:
   - family-names: Goyal
     given-names: Gaurav
@@ -8,9 +8,7 @@ authors:
     given-names: Shailendra
   - family-names: Khurana
     given-names: Manju
-version: 0.1.0
-date-released: 2026-07-24
+version: 0.2.0
+date-released: 2026-12-05
 license: MIT
 repository-code: "https://github.com/gaurav3507/meridian-public"
-# DOI: PLACEHOLDER — replace with the Zenodo DOI minted on public release
-doi: "10.5281/zenodo.PLACEHOLDER"

@@ -1,0 +1,522 @@
+{
+  "gate": "PASS",
+  "P1": {
+    "chi2_rejections": 4545,
+    "F_rejections": 4484,
+    "n_tests": 4550
+  },
+  "P2": {
+    "site_variance": {
+      "Vis": 3,
+      "SomMot": 1,
+      "DorsAttn": 8,
+      "SalVentAttn": 4,
+      "Limbic": 1,
+      "Cont": 9,
+      "Default": 24
+    },
+    "condition_variance": {
+      "Vis": 4,
+      "SomMot": 0,
+      "DorsAttn": 6,
+      "SalVentAttn": 7,
+      "Limbic": 2,
+      "Cont": 8,
+      "Default": 23
+    },
+    "balanced": {
+      "Vis": 7,
+      "SomMot": 9,
+      "DorsAttn": 6,
+      "SalVentAttn": 5,
+      "Limbic": 3,
+      "Cont": 8,
+      "Default": 12
+    }
+  },
+  "P3": {
+    "median_absz_sig_off": 3.4486002903856434,
+    "min_absz_sig_off": 2.9130998668249592,
+    "median_absd_sig_off": 0.0483083244971931,
+    "frac_off_absz_gt_1.96": 0.18244897959183673,
+    "frac_off_absz_gt_3": 0.04857142857142857,
+    "median_absz_diag": 9.999730620827739,
+    "median_absz_off": 0.9870121172091183,
+    "committed": {
+      "median_absz_sig_off": 3.45,
+      "min_absz_sig_off": 2.91,
+      "median_absd_sig_off": 0.048,
+      "frac_off_absz_gt_1.96": 0.182,
+      "frac_off_absz_gt_3": 0.0486,
+      "median_absz_diag": 10,
+      "median_absz_off": 1
+    }
+  },
+  "P4": {
+    "status": "REGENERATED",
+    "n_subjects": 742,
+    "n_missing": 0,
+    "T_min": 115,
+    "as_shipped": {
+      "overall_pct": 0.23,
+      "median_absz": 0.521,
+      "diag_unstable": 10,
+      "off_unstable": 0,
+      "top50_overlap": 17
+    },
+    "as_shipped_committed": {
+      "overall_pct": 0.23,
+      "median_absz": 0.521,
+      "diag_unstable": 9,
+      "off_unstable": 0,
+      "top50_overlap": 17
+    },
+    "combat_magnitude": {
+      "ccs_as_shipped": 1063.9512939453125,
+      "ccs_demeaned": 0.22264738380908966,
+      "cpac": 0.114062901632118
+    },
+    "combat_magnitude_manuscript": {
+      "ccs_as_shipped": 1063.9,
+      "ccs_demeaned": 0.2225,
+      "cpac": 0.203
+    }
+  },
+  "P5": {
+    "fd_rest_mean": 0.12177408490793311,
+    "fd_rest_sd": 0.03924838361334731,
+    "fd_wm_mean": 0.10973038154753383,
+    "fd_wm_sd": 0.03393636270561537,
+    "wilcoxon_p": 3.712231846681252e-12,
+    "n_high_motion": 14,
+    "spearman_edge_vs_dFD": {
+      "rho": -0.06258777902143771,
+      "p": 0.35331273793962764
+    },
+    "spearman_edge_vs_meanFD": {
+      "rho": 0.17451388039623336,
+      "p": 0.009172844719279082
+    },
+    "low_motion_n": 208,
+    "low_motion_paired_diag": 48,
+    "low_motion_paired_off": 76,
+    "low_motion_pooled_diag": 50,
+    "low_motion_pooled_off": 118,
+    "decision": "motion does not explain Claim C"
+  },
+  "P6": {
+    "variance": {
+      "n_sig": 129,
+      "G": 70.25776661968521,
+      "global_p": 0.08489151084891511,
+      "nperm": 10000,
+      "per_network": [
+        {
+          "network": "Vis",
+          "direction": "source",
+          "obs": 8.0,
+          "exp": 10.32,
+          "ratio": 0.7751937984496123,
+          "p": 0.8383161683831617,
+          "survives_bh": false
+        },
+        {
+          "network": "Vis",
+          "direction": "target",
+          "obs": 21.0,
+          "exp": 10.32,
+          "ratio": 2.0348837209302326,
+          "p": 0.021597840215978402,
+          "survives_bh": false
+        },
+        {
+          "network": "DorsAttn",
+          "direction": "source",
+          "obs": 21.0,
+          "exp": 15.48,
+          "ratio": 1.3565891472868217,
+          "p": 0.45995400459954006,
+          "survives_bh": false
+        },
+        {
+          "network": "DorsAttn",
+          "direction": "target",
+          "obs": 18.0,
+          "exp": 15.48,
+          "ratio": 1.1627906976744187,
+          "p": 0.6775322467753224,
+          "survives_bh": false
+        },
+        {
+          "network": "SalVentAttn",
+          "direction": "source",
+          "obs": 13.0,
+          "exp": 18.06,
+          "ratio": 0.7198228128460687,
+          "p": 0.5723427657234277,
+          "survives_bh": false
+        },
+        {
+          "network": "SalVentAttn",
+          "direction": "target",
+          "obs": 20.0,
+          "exp": 18.06,
+          "ratio": 1.1074197120708749,
+          "p": 0.7661233876612339,
+          "survives_bh": false
+        },
+        {
+          "network": "Limbic",
+          "direction": "source",
+          "obs": 1.0,
+          "exp": 5.16,
+          "ratio": 0.19379844961240308,
+          "p": 0.40715928407159285,
+          "survives_bh": false
+        },
+        {
+          "network": "Limbic",
+          "direction": "target",
+          "obs": 1.0,
+          "exp": 5.16,
+          "ratio": 0.19379844961240308,
+          "p": 0.1835816418358164,
+          "survives_bh": false
+        },
+        {
+          "network": "Cont",
+          "direction": "source",
+          "obs": 33.0,
+          "exp": 20.64,
+          "ratio": 1.5988372093023255,
+          "p": 0.1511848815118488,
+          "survives_bh": false
+        },
+        {
+          "network": "Cont",
+          "direction": "target",
+          "obs": 20.0,
+          "exp": 20.64,
+          "ratio": 0.9689922480620154,
+          "p": 1.0,
+          "survives_bh": false
+        },
+        {
+          "network": "Default",
+          "direction": "source",
+          "obs": 53.0,
+          "exp": 59.34,
+          "ratio": 0.8931580721267273,
+          "p": 0.5973402659734026,
+          "survives_bh": false
+        },
+        {
+          "network": "Default",
+          "direction": "target",
+          "obs": 49.0,
+          "exp": 59.34,
+          "ratio": 0.8257499157398045,
+          "p": 0.18958104189581043,
+          "survives_bh": false
+        }
+      ],
+      "survivors": [],
+      "decision": "diffuse"
+    },
+    "balanced": {
+      "n_sig": 256,
+      "G": 133.84522964015153,
+      "global_p": 0.0008999100089991,
+      "nperm": 10000,
+      "per_network": [
+        {
+          "network": "Vis",
+          "direction": "source",
+          "obs": 58.0,
+          "exp": 35.84,
+          "ratio": 1.6183035714285712,
+          "p": 0.06879312068793121,
+          "survives_bh": false
+        },
+        {
+          "network": "Vis",
+          "direction": "target",
+          "obs": 61.0,
+          "exp": 35.84,
+          "ratio": 1.7020089285714284,
+          "p": 0.0005999400059994001,
+          "survives_bh": true
+        },
+        {
+          "network": "SomMot",
+          "direction": "source",
+          "obs": 53.0,
+          "exp": 46.08,
+          "ratio": 1.1501736111111112,
+          "p": 0.5841415858414158,
+          "survives_bh": false
+        },
+        {
+          "network": "SomMot",
+          "direction": "target",
+          "obs": 40.0,
+          "exp": 46.08,
+          "ratio": 0.8680555555555556,
+          "p": 0.46815318468153183,
+          "survives_bh": false
+        },
+        {
+          "network": "DorsAttn",
+          "direction": "source",
+          "obs": 24.0,
+          "exp": 30.72,
+          "ratio": 0.78125,
+          "p": 0.5995400459954005,
+          "survives_bh": false
+        },
+        {
+          "network": "DorsAttn",
+          "direction": "target",
+          "obs": 29.0,
+          "exp": 30.72,
+          "ratio": 0.9440104166666667,
+          "p": 0.9029097090290971,
+          "survives_bh": false
+        },
+        {
+          "network": "SalVentAttn",
+          "direction": "source",
+          "obs": 33.0,
+          "exp": 25.6,
+          "ratio": 1.2890625,
+          "p": 0.46095390460953906,
+          "survives_bh": false
+        },
+        {
+          "network": "SalVentAttn",
+          "direction": "target",
+          "obs": 31.0,
+          "exp": 25.6,
+          "ratio": 1.2109375,
+          "p": 0.386961303869613,
+          "survives_bh": false
+        },
+        {
+          "network": "Limbic",
+          "direction": "source",
+          "obs": 5.0,
+          "exp": 15.36,
+          "ratio": 0.32552083333333337,
+          "p": 0.10058994100589941,
+          "survives_bh": false
+        },
+        {
+          "network": "Limbic",
+          "direction": "target",
+          "obs": 9.0,
+          "exp": 15.36,
+          "ratio": 0.5859375,
+          "p": 0.16298370162983702,
+          "survives_bh": false
+        },
+        {
+          "network": "Cont",
+          "direction": "source",
+          "obs": 40.0,
+          "exp": 40.96,
+          "ratio": 0.9765625,
+          "p": 1.0,
+          "survives_bh": false
+        },
+        {
+          "network": "Cont",
+          "direction": "target",
+          "obs": 36.0,
+          "exp": 40.96,
+          "ratio": 0.87890625,
+          "p": 0.5609439056094391,
+          "survives_bh": false
+        },
+        {
+          "network": "Default",
+          "direction": "source",
+          "obs": 43.0,
+          "exp": 61.44,
+          "ratio": 0.6998697916666667,
+          "p": 0.17078292170782922,
+          "survives_bh": false
+        },
+        {
+          "network": "Default",
+          "direction": "target",
+          "obs": 50.0,
+          "exp": 61.44,
+          "ratio": 0.8138020833333334,
+          "p": 0.18618138186181382,
+          "survives_bh": false
+        }
+      ],
+      "survivors": [
+        {
+          "network": "Vis",
+          "direction": "target",
+          "obs": 61.0,
+          "exp": 35.84,
+          "ratio": 1.7020089285714284,
+          "p": 0.0005999400059994001,
+          "survives_bh": true
+        }
+      ],
+      "decision": "enriched/depleted networks named"
+    }
+  },
+  "P7": {
+    "0.1": {
+      "diag": 48,
+      "off": 72
+    },
+    "1": {
+      "diag": 48,
+      "off": 74
+    },
+    "10": {
+      "diag": 49,
+      "off": 160
+    },
+    "100": {
+      "diag": 50,
+      "off": 697
+    }
+  },
+  "P8": {
+    "rates": [
+      {
+        "kind": "ABIDE",
+        "p": 1,
+        "diag_rate": 0.98,
+        "off_rate": 0.0
+      },
+      {
+        "kind": "ABIDE",
+        "p": 2,
+        "diag_rate": 1.0,
+        "off_rate": 0.0
+      },
+      {
+        "kind": "ABIDE",
+        "p": 3,
+        "diag_rate": 1.0,
+        "off_rate": 0.0
+      },
+      {
+        "kind": "AOMIC_bootstrap",
+        "p": 1,
+        "diag_rate": 1.0,
+        "off_rate": 0.052653061224489796
+      },
+      {
+        "kind": "AOMIC_bootstrap",
+        "p": 2,
+        "diag_rate": 0.84,
+        "off_rate": 0.02959183673469388
+      },
+      {
+        "kind": "AOMIC_bootstrap",
+        "p": 3,
+        "diag_rate": 0.5666666666666667,
+        "off_rate": 0.017687074829931974
+      },
+      {
+        "kind": "AOMIC_paired",
+        "p": 1,
+        "diag_rate": 0.96,
+        "off_rate": 0.030204081632653063
+      },
+      {
+        "kind": "AOMIC_paired",
+        "p": 2,
+        "diag_rate": 0.46,
+        "off_rate": 0.005918367346938775
+      },
+      {
+        "kind": "AOMIC_paired",
+        "p": 3,
+        "diag_rate": 0.18,
+        "off_rate": 0.0023129251700680273
+      }
+    ],
+    "ABIDE": {
+      "aic_order": 5,
+      "bic_order": 5,
+      "aic": {
+        "1": 3574.843987208774,
+        "2": 2839.103274975198,
+        "3": 2234.0936688862457,
+        "4": 1411.4231822623883,
+        "5": 792.2871850719006
+      },
+      "bic": {
+        "1": 3621.649370038642,
+        "2": 2932.7140406349363,
+        "3": 2374.5098173758543,
+        "4": 1598.6447135818655,
+        "5": 1026.314099221247
+      }
+    },
+    "AOMIC_rest": {
+      "aic_order": 2,
+      "bic_order": 1,
+      "aic": {
+        "1": -41.736688649541826,
+        "2": -42.00250590415163,
+        "3": -41.964620669383166,
+        "4": -41.93688102260175,
+        "5": -41.93765589797391
+      },
+      "bic": {
+        "1": -41.12305144387548,
+        "2": -40.775231492818946,
+        "3": -40.123709052384136,
+        "4": -39.48233219993639,
+        "5": -38.8694698696422
+      }
+    },
+    "AOMIC_wm": {
+      "aic_order": 2,
+      "bic_order": 1,
+      "aic": {
+        "1": -32.03311158817081,
+        "2": -32.475418797220286,
+        "3": -32.46741456101007,
+        "4": -32.45681397691912,
+        "5": -32.466180471602826
+      },
+      "bic": {
+        "1": -31.41947438250447,
+        "2": -31.248144385887603,
+        "3": -30.626502944011037,
+        "4": -30.002265154253756,
+        "5": -29.397994443271116
+      }
+    },
+    "AOMIC_combined": {
+      "aic_order": 5,
+      "bic_order": 1,
+      "aic": {
+        "1": -35.89600635018418,
+        "2": -36.189042300403315,
+        "3": -36.196741520774836,
+        "4": -36.20288591376736,
+        "5": -36.23599508788362
+      },
+      "bic": {
+        "1": -35.564008032858126,
+        "2": -35.525045665751215,
+        "3": -35.20074656879669,
+        "4": -34.874892644463166,
+        "5": -34.576003501253375
+      }
+    }
+  },
+  "runtime_seconds": 76.10958170890808
+}

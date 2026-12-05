@@ -1,0 +1,49 @@
+{
+  "decision": "REVISE",
+  "empirical_p_null1": 0.0004997501249375312,
+  "K_max": 10,
+  "K_max_cell": {
+    "site": "KKI",
+    "region_i": 19,
+    "region_j": 2,
+    "region_i_atlas": 112,
+    "region_j_atlas": 90
+  },
+  "n_offdiag_k_ge7": 7,
+  "n_offdiag_k_ge10": 2,
+  "n_ne_rows": 269,
+  "null1_curveball": {
+    "n_samples": 2000,
+    "p95": 5.0,
+    "p99": 6.0,
+    "empirical_p": 0.0004997501249375312,
+    "seed": 20260628,
+    "burnin_mult": 100,
+    "thin_mult": 5
+  },
+  "null2_uniform": {
+    "n_perm": 10000,
+    "p95": 5.0,
+    "p99": 6.0,
+    "empirical_p": 9.999000099990002e-05,
+    "seed": 20260629
+  },
+  "abide_single_site_share": {
+    "n_offdiag_ge3_pairs": 71,
+    "n_single_site": 51
+  },
+  "adhd200_cross_check": {
+    "n_recurrent_gt2of10": 20,
+    "n_single_site": 15,
+    "per_site": {
+      "NEUROIMAGE": 4,
+      "NYU": 1,
+      "PEKING": 9,
+      "PITTSBURGH": 1
+    }
+  },
+  "triggered_only_by_null": false,
+  "k_primary": 7,
+  "k_secondary": 10,
+  "runtime_seconds": 23.690201997756958
+}

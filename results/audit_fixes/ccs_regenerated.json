@@ -1,0 +1,30 @@
+{
+  "status": "REGENERATED",
+  "n_subjects": 742,
+  "n_missing": 0,
+  "T_min": 115,
+  "as_shipped": {
+    "overall_pct": 0.23,
+    "median_absz": 0.521,
+    "diag_unstable": 10,
+    "off_unstable": 0,
+    "top50_overlap": 17
+  },
+  "as_shipped_committed": {
+    "overall_pct": 0.23,
+    "median_absz": 0.521,
+    "diag_unstable": 9,
+    "off_unstable": 0,
+    "top50_overlap": 17
+  },
+  "combat_magnitude": {
+    "ccs_as_shipped": 1063.9512939453125,
+    "ccs_demeaned": 0.22264738380908966,
+    "cpac": 0.114062901632118
+  },
+  "combat_magnitude_manuscript": {
+    "ccs_as_shipped": 1063.9,
+    "ccs_demeaned": 0.2225,
+    "cpac": 0.203
+  }
+}

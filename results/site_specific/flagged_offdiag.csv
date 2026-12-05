@@ -1,0 +1,8 @@
+site,region_i,region_j,region_i_atlas,region_j_atlas,region_i_network,region_j_network,k_s
+KKI,19,2,112,90,Cont,Default,10
+KKI,20,1,198,57,Unlabelled,Unlabelled,10
+UM_2,11,21,45,74,Default,Cont,8
+KKI,32,6,29,85,Unlabelled,Unlabelled,7
+LEUVEN_2,43,12,118,50,SalVentAttn,Default,7
+UCLA_1,1,13,57,2,Unlabelled,Default,7
+UCLA_1,20,13,198,2,Unlabelled,Default,7
